@@ -1,0 +1,28 @@
+class EmployeeSalary:
+    hourly_payment = 400
+
+    def __init__(self, name, rest_days, hours=None, email=None):
+        self.name = name
+        self.hours = hours
+        self.rest_days = rest_days
+        self.email = email
+
+    def get_hours(self):    
+        if self.hours is None:
+            return (7 - self.rest_days) * 8
+        else:
+            return self.hours
+
+    def get_email(self):
+        if self.email is None:
+            return f"{self.name}@email.com" 
+        else:
+            return self.email
+
+    def set_hourly_payment(self, new_value):
+        self.hourly_payment = new_value 
+
+    def salary(self):
+        return self.get_hours() * self.hourly_payment    
+
+
