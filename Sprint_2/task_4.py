@@ -12,7 +12,7 @@ class EmployeeSalary:
         if hours is None:
             return (7 - rest_days) * 8
         else:
-            return hours
+            return cls(name=None, rest_days=rest_days, hours=hours)
 
     def get_email(self):
         if self.email is None:
@@ -23,9 +23,8 @@ class EmployeeSalary:
     @classmethod
     def set_hourly_payment(cls, new_value):
         cls.hourly_payment = new_value 
+        return cls
 
     @classmethod
     def salary(cls, hours):
         return hours * cls.hourly_payment    
-
-
