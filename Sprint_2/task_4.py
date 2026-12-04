@@ -7,11 +7,12 @@ class EmployeeSalary:
         self.rest_days = rest_days
         self.email = email
 
-    def get_hours(self):    
-        if self.hours is None:
-            return (7 - self.rest_days) * 8
+    @classmethod
+    def get_hours(cls, rest_days, hours=None):    
+        if hours is None:
+            return (7 - rest_days) * 8
         else:
-            return self.hours
+            return hours
 
     def get_email(self):
         if self.email is None:
@@ -19,10 +20,12 @@ class EmployeeSalary:
         else:
             return self.email
 
-    def set_hourly_payment(self, new_value):
-        self.hourly_payment = new_value 
+    @classmethod
+    def set_hourly_payment(cls, new_value):
+        cls.hourly_payment = new_value 
 
-    def salary(self):
-        return self.get_hours() * self.hourly_payment    
+    @classmethod
+    def salary(cls, hours):
+        return hours * cls.hourly_payment    
 
 
