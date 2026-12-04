@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 .vscode/
 Sprint_1/
+calc_fail_test.py/
+calc_test.py/
